@@ -21,7 +21,12 @@ jobs:
           else
             cp -a /tmp/extract/. .
           fi
-          rm -f rep-ia-android.zip .github/workflows/bootstrap-unzip.yml
+          for f in .github/workflows/*; do
+            if [ "$f" != ".github/workflows/bootstrap-unzip.yml" ]; then
+              mv "$f" "./$(basename "$f").pending"
+            fi
+          done
+          rm -f rep-ia-android.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
