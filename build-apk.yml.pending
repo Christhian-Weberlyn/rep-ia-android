@@ -1,0 +1,39 @@
+name: Build REP-IA APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Python 3.12 (buildPython do Chaquopy)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build APK debug
+        run: gradle assembleDebug --console=plain
+
+      - name: Publicar APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: rep-ia-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

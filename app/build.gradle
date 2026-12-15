@@ -1,0 +1,35 @@
+plugins {
+    id "com.android.application"
+    id "com.chaquo.python"
+}
+
+android {
+    namespace "br.repia.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "br.repia.app"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "2.5"
+        ndk {
+            // Python 3.12 no Chaquopy é só 64-bit
+            abiFilters "arm64-v8a"
+        }
+        python {
+            version "3.12"
+            buildPython "python3.12"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
